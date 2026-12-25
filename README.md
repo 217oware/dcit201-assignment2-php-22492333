@@ -8,15 +8,14 @@ https://github.com/217oware/dcit201-assignment2-php-22492333.git
 
 ### How to Run
 
-From the project root in PowerShell, run:
+From the project root in the terminal, run:
 
-```powershell
 & "C:\xampp\php\php.exe" ".\q1- encapsulation\index.php"
-```
+
 
 ### Output
 
-```text
+text
 Added
 Added
 Courses: 2
@@ -29,7 +28,6 @@ DCIT 999 grade: N/A
 Name cannot be empty.
 Cannot access private property StudentRecord::$scores
 Cannot modify readonly property StudentRecord::$studentId
-```
 
 ### Explanation
 
