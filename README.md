@@ -41,7 +41,7 @@ Cannot modify readonly property StudentRecord::$studentId
 
 ### How to Run
 
-From thee Terminal, run:
+From the project root in the Terminal, run:
 
 
 & "C:\xampp\php\php.exe" ".\q2 -inheritance\index.php"
@@ -71,4 +71,30 @@ This happens because final prevents child classes from replacing that method.
 
 
 getSummary() is overridable so each product subclass can add its own details to the summarry
+
+
+## Q3 - Polymorphism
+
+### How to Run
+
+From the project root in the terminal, run:
+
+
+& "C:\xampp\php\php.exe" ".\q3 - polymorphism\index.php"
+
+### Output
+
+Mobile Money (MTN): amount GHS 200.00, fee GHS 2.00, total GHS 202.00
+Card ending in 3456: amount GHS 200.00, fee GHS 5.00, total GHS 205.00
+Cash: amount GHS 200.00, fee GHS 0.00, total GHS 200.00
+Bank Transfer (GCB): amount GHS 200.00, fee GHS 3.50, total GHS 203.50
+Total fees: GHS 10.50
+Phone number must be 10 digits starting with 0.
+
+
+### Explanation
+
+The `checkout()` function accepts any object that implements the `PaymentMethod` interface. It calls `getName()` and `getFee()` without checking which class the object belongs to. Each payment class provides its own implementation, so the same `checkout()` code produces the correct name and fee for each payment type.
+
+To support a gift voucher, I would add a `GiftVoucher` class that implements `PaymentMethod` and add an instance of it to the payment methods array. I would not need to change the `checkout()` function.
 
