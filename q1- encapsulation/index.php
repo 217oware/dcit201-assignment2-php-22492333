@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+//Nana Kwame Oware Gyekye - 22492333 question 1
+
 require_once __DIR__ . '/StudentRecord.php';
 
 $record = new StudentRecord('22492333', 'Nana Oware');

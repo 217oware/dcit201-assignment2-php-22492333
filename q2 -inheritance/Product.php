@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+//Nana Kwame Oware Gyekye - 22492333 question 2
+
 class Product
 {
     public function __construct(
