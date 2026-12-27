@@ -29,8 +29,5 @@ class FoodItem extends Product
         return parent::getSummary() . ' - Expires: ' . $this->expiryDate;
     }
     
-    public function getSku(): string
-    {
-        return 'OVERRIDE';
-    }
+    
 }
