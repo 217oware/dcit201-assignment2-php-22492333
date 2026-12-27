@@ -98,3 +98,46 @@ The `checkout()` function accepts any object that implements the `PaymentMethod`
 
 To support a gift voucher, I would add a `GiftVoucher` class that implements `PaymentMethod` and add an instance of it to the payment methods array. I would not need to change the `checkout()` function.
 
+
+## Q4 - Abstraction
+
+### How to Run
+
+From the project root in Terminal, run:
+
+
+& "C:\xampp\php\php.exe" ".\q4 - abstraction\index.php"
+
+
+### Output
+CSV report:
+Student,DCIT 201,DCIT 202
+Ama Mensah,85,90
+Kojo Asare,72,78
+Esi Boateng,94,88
+Records: 3
+Generated on 2026-12-27
+
+Markdown report:
+# Lab Scores
+| Student | DCIT 201 | DCIT 202 |
+| --- | --- | --- |
+| Ama Mensah | 85 | 90 |
+| Kojo Asare | 72 | 78 |
+| Esi Boateng | 94 | 88 |
+Records: 3
+Generated on 2026-12-27
+
+Cannot instantiate abstract exporter: Cannot instantiate abstract class ReportExporter
+
+
+The generated reports are saved as `q4 - abstraction/output/lab-scores.csv` and `q4 - abstraction/output/lab-scores.md`.
+
+### Explanation
+
+The `export()` method is final so every report uses the same process: format the header, format each row, and add the footer. The `formatHeader()` and `formatRow()` methods are abstract because each exporter must provide its own formatting for those parts.
+
+The `Exportable` interface defines the methods an exporter must provide: `export()` and `getFileExtension()`. The abstract `ReportExporter` class implements that contract and shares the title, date, footer, and export workflow with its subclasses. The `Timestampable` trait provides the reusable `stamp()` method for adding the generation date.
+
+
+AI STATEMENT: Yes I used AI tools in this assignment. I used them to check for errors, to compile code and to check whether the it was running properly.I also used them to explain the concepts used in this assignment.
